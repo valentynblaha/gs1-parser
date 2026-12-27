@@ -201,6 +201,23 @@ describe("GS1Parser utcTimestamps option", () => {
     });
   });
 
+  describe("Date and time fields", () => {
+    const fields = [
+      ["4324", GS1Field.NBEF_DEL_DT],
+      ["4325", GS1Field.NAFT_DEL_DT],
+      ["7011", GS1Field.TEST_BY],
+    ] as const;
+
+    for (const [ai, field] of fields) {
+      it(`keeps the UTC date for AI ${ai} when local time falls on another day`, () => {
+        process.env.TZ = "Asia/Shanghai";
+        const parser = new GS1Parser({ utcTimestamps: true });
+        const result = parser.decode(VALID_GTIN + ai + "2412312330");
+        expect(result.data[field]!.data).toEqual(new Date("2024-12-31T23:30:00.000Z"));
+      });
+    }
+  });
+
   describe("Comparison: UTC vs Local timestamps", () => {
     it("should produce different timestamps for UTC vs local when timezone offset exists", () => {
       const utcParser = new GS1Parser({ utcTimestamps: true });

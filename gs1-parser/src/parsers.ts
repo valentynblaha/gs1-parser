@@ -241,7 +241,11 @@ export function parseDatetime(
       monthAsNumber++;
     }
 
-    elementToReturn.data.setFullYear(yearAsNumber, monthAsNumber, dayAsNumber);
+    if (utc) {
+      elementToReturn.data.setUTCFullYear(yearAsNumber, monthAsNumber, dayAsNumber);
+    } else {
+      elementToReturn.data.setFullYear(yearAsNumber, monthAsNumber, dayAsNumber);
+    }
   } catch (error) {
     elementToReturn = new ParsedElementClass<Date>(ai, title, ElementType.Error, error as Error);
   }
