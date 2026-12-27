@@ -1,0 +1,17 @@
+{
+  // Mirrors a typical Node consumer: `nodenext` resolution follows the package's
+  // `exports` map, so .ts files (ESM) get dist/index.d.ts and .cts files (CJS)
+  // get dist/index.d.cts.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2022"],
+    "types": ["node"],
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "skipLibCheck": true
+  },
+  "include": ["test", "scripts", "vitest.config.ts"]
+}

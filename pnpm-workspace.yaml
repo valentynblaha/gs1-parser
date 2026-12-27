@@ -1,8 +1,17 @@
 packages:
   - gs1-parser
   - website
+  - uat
 
 allowBuilds:
   esbuild: true
   "@swc/core": false
   core-js: false
+
+permissions:
+  tsdown:
+    skills: true
+
+skills:
+  dirs:
+    - .agents/skills

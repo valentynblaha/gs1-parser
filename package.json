@@ -4,7 +4,9 @@
   "type": "module",
   "scripts": {
     "build": "pnpm --filter @valentynb/gs1-parser build",
+    "build:iife": "pnpm --filter @valentynb/gs1-parser build:iife",
     "test": "pnpm --filter @valentynb/gs1-parser test",
+    "uat": "pnpm run build && pnpm run build:iife && pnpm --filter gs1-parser-uat test",
     "lint": "pnpm --filter @valentynb/gs1-parser lint",
     "dev": "pnpm --filter @valentynb/gs1-parser dev",
     "docs": "pnpm --filter website start",

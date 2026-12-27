@@ -28,6 +28,11 @@ jobs:
 
       - run: pnpm run build
 
+      - run: pnpm run build:iife
+
+      - name: Acceptance tests against the packed tarball
+        run: pnpm --filter gs1-parser-uat test
+
       - name: Verify npm packaging (dry run)
         run: pnpm --filter @valentynb/gs1-parser pack --dry-run
 

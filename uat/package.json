@@ -1,0 +1,16 @@
+{
+  "name": "gs1-parser-uat",
+  "private": true,
+  "description": "Acceptance tests that run against the packed @valentynb/gs1-parser tarball, the way end users consume it.",
+  "type": "module",
+  "scripts": {
+    "install-package": "node scripts/install-package.mjs",
+    "typecheck": "tsc -p .",
+    "test": "node scripts/install-package.mjs && tsc -p . && vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.3",
+    "typescript": "^6.0.3",
+    "vitest": "^5.0.2"
+  }
+}

@@ -33,5 +33,11 @@ jobs:
       - name: Build
         run: pnpm run build
 
+      - name: Build IIFE
+        run: pnpm run build:iife
+
+      - name: Acceptance tests against the packed tarball
+        run: pnpm --filter gs1-parser-uat test
+
       - name: Publish
         run: pnpm --filter @valentynb/gs1-parser publish --provenance

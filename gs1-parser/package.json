@@ -7,7 +7,7 @@
   "type": "module",
   "scripts": {
     "build": "tsdown src/index.ts --dts --format esm,cjs --clean --minify --keep-names --no-fixed-extension",
-    "build:iife": "tsdown src/index.ts --format iife --global-name GS1Parser --minify",
+    "build:iife": "tsdown src/index.ts --format iife --global-name GS1Parser --minify --no-clean",
     "dev": "vite",
     "test": "vitest",
     "lint": "eslint src/**/*.ts",
